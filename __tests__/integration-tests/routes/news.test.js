@@ -74,6 +74,14 @@ describe('News Api Routes', () => {
     );
   });
 
+  it('should list a region for every source', () => {
+    const names = regions.map(({ name }) => name);
+
+    for (const source of sources) {
+      assert.ok(names.includes(source.region), `${source.name}: ${source.region}`);
+    }
+  });
+
   it('should only return sources from the requested region', async () => {
     const response = await request('/api/news/regions/asia');
     const body = Object.values(await response.json());
