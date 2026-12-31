@@ -1,6 +1,7 @@
 import axios from 'axios';
 import sources from '../../data/sources.json' with { type: 'json' };
 import regions from '../../data/regions.json' with { type: 'json' };
+import getArticleUrl from '../../utils/getArticleUrl.js';
 import getShortId from '../../utils/getShortId.js';
 import getDataFromHtml from '../../utils/getDataFromHtml.js';
 import getSourceImageFromHtml from '../../utils/getSourceImageFromHtml.js';
@@ -69,11 +70,13 @@ const controller = {
       const returnedArticlesSingle = getDataFromHtml(response.data);
 
       returnedArticlesSingle.forEach(async (returnedSingle) => {
+        if (!returnedSingle.url) return; // link without a href
+
         singleSourceArticles[
           getShortId(returnedSingle.url) // "hash" of the url which works as unique ID
         ] = {
           title: returnedSingle.title,
-          url: sourceBase + returnedSingle.url,
+          url: getArticleUrl(sourceBase, returnedSingle.url),
           source: sourceName,
           image: /^((http|https):\/\/)/.test(returnedSingle.image)
             ? returnedSingle.image

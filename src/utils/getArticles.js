@@ -1,5 +1,6 @@
 import axios from 'axios';
 import sources from '../data/sources.json' with { type: 'json' };
+import getArticleUrl from './getArticleUrl.js';
 import getShortId from './getShortId.js';
 import getDataFromHtml from './getDataFromHtml.js';
 import getImage from './getImage.js';
@@ -13,6 +14,8 @@ async function getArticles() {
             const returnedArticles = getDataFromHtml(response.data);
 
             returnedArticles.forEach(async (returned) => {
+                if (!returned.url) return; // link without a href
+
                 const key = getShortId(returned.url)
 
                 // now we have an array of multiple article's data to iterate through
@@ -21,7 +24,7 @@ async function getArticles() {
                     ] = {
                     // key is a "hash" of the url which works as unique ID
                     title: returned.title,
-                    url: source.base + returned.url,
+                    url: getArticleUrl(source.base, returned.url),
                     source: source.name,
                     region: source.region,
                 };

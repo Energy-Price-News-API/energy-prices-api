@@ -2,13 +2,13 @@
   {
     "name": "The Guardian",
     "site": "https://www.theguardian.com/uk/money",
-    "base": "https://12ft.io/",
+    "base": "https://12ft.io/https://www.theguardian.com",
     "region": "Europe"
   },
   {
     "name": "The Times",
     "site": "https://www.thetimes.co.uk/environment",
-    "base": "https://12ft.io/",
+    "base": "https://12ft.io/https://www.thetimes.co.uk",
     "region": "Europe"
   },
   {

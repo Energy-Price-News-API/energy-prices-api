@@ -14,14 +14,19 @@ async function getImage(url) {
         return defaultImage;
 
     }
-    const response = await axios.get(url);
-    const image = getMetaContent(
-        parseDocument(response.data),
-        (property) => property === "og:image"
-    );
 
-    if (typeof image !== "undefined") {
-        return image;
+    try {
+        const response = await axios.get(url);
+        const image = getMetaContent(
+            parseDocument(response.data),
+            (property) => property === "og:image"
+        );
+
+        if (typeof image !== "undefined") {
+            return image;
+        }
+    } catch (error) {
+        console.log(`Could not get image from ${url}: ${error.message}`);
     }
 
     return defaultImage;
