@@ -1,4 +1,4 @@
-import sources from '../data/sources.json' with { type: 'json' };
+import sources from '../data/sources.js';
 import path from 'path';
 const existingSources = sources.map((source) => source.name);
 

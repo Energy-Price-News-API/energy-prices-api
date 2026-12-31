@@ -3,7 +3,7 @@ import { after, before, beforeEach, describe, it, mock } from 'node:test';
 import axios from 'axios';
 import sourcePage from '../../../__mocks__/sourcePage.js';
 import regions from '../../../src/data/regions.json' with { type: 'json' };
-import sources from '../../../src/data/sources.json' with { type: 'json' };
+import sources from '../../../src/data/sources.js';
 
 const get = mock.method(axios, 'get', async () => ({ data: sourcePage }));
 

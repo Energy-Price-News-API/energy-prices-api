@@ -1,4 +1,14 @@
-[
+// List of news sources to scrape. Each entry looks like this:
+//
+// {
+//   "name": "Example News",                      // shown in the API, and used in its url as "examplenews"
+//   "site": "https://www.example.com/energy",    // page to scrape for article links
+//   "base": "https://www.example.com",           // added to the front of relative links, like "/energy/article"
+//   "region": "Europe"                           // Europe, Asia, Americas or Global
+// }
+//
+// The base should not have a trailing slash, as relative links already start with one.
+export default [
   {
     "name": "The Guardian",
     "site": "https://www.theguardian.com/uk/money",
@@ -143,4 +153,4 @@
     "base": "https://www.energyvoice.com",
     "region": "Global"
   }
-]
+];

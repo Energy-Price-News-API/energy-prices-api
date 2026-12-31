@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import getShortId from '../../src/utils/getShortId.js';
-import sources from '../../src/data/sources.json' with { type: 'json' };
+import sources from '../../src/data/sources.js';
 
 describe('Get Short Id Method', () => {
   const url = 'https://www.theguardian.com/environment/energy';

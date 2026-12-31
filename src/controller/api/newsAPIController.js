@@ -1,5 +1,5 @@
 import axios from 'axios';
-import sources from '../../data/sources.json' with { type: 'json' };
+import sources from '../../data/sources.js';
 import regions from '../../data/regions.json' with { type: 'json' };
 import getArticleUrl from '../../utils/getArticleUrl.js';
 import getShortId from '../../utils/getShortId.js';
