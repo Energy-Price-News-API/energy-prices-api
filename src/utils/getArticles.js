@@ -16,7 +16,8 @@ async function getArticles() {
             returnedArticles.forEach(async (returned) => {
                 if (!returned.url) return; // link without a href
 
-                const key = getShortId(returned.url)
+                const url = getArticleUrl(source.base, returned.url);
+                const key = getShortId(url)
 
                 // now we have an array of multiple article's data to iterate through
                 articles[
@@ -24,14 +25,12 @@ async function getArticles() {
                     ] = {
                     // key is a "hash" of the url which works as unique ID
                     title: returned.title,
-                    url: getArticleUrl(source.base, returned.url),
+                    url,
                     source: source.name,
                     region: source.region,
                 };
 
-                const articleUrl = Object.getOwnPropertyDescriptor(articles[key], 'url')
-
-                articles[key] = { ...articles[key], image: await getImage(articleUrl.value) }
+                articles[key] = { ...articles[key], image: await getImage(url) }
             });
         } catch (error) {
             console.log({ error });

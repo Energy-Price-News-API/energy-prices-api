@@ -27,4 +27,20 @@ describe('Get Articles Method', () => {
       get.mock.calls.some(({ arguments: [url] }) => url === `${guardian}/money/a`)
     );
   });
+
+  it('should list an article once when it is linked relatively and in full', async () => {
+    mock.method(axios, 'get', async (url) => {
+      if (url !== `${guardian}/uk/money`) throw new Error('Forbidden');
+
+      return {
+        data: `<a href="/money/a">petrol prices</a><a href="${guardian}/money/a">petrol prices</a>`,
+      };
+    });
+    mock.method(console, 'log', () => {});
+
+    const articles = await getArticles();
+    await setImmediate();
+
+    assert.equal(Object.keys(articles).length, 1);
+  });
 });

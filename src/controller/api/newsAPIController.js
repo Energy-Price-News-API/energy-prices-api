@@ -72,11 +72,13 @@ const controller = {
       returnedArticlesSingle.forEach(async (returnedSingle) => {
         if (!returnedSingle.url) return; // link without a href
 
+        const url = getArticleUrl(sourceBase, returnedSingle.url);
+
         singleSourceArticles[
-          getShortId(returnedSingle.url) // "hash" of the url which works as unique ID
+          getShortId(url) // "hash" of the url which works as unique ID
         ] = {
           title: returnedSingle.title,
-          url: getArticleUrl(sourceBase, returnedSingle.url),
+          url,
           source: sourceName,
           image: /^((http|https):\/\/)/.test(returnedSingle.image)
             ? returnedSingle.image
