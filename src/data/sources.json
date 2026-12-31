@@ -56,7 +56,7 @@
   {
     "name": "CNBC",
     "site": "https://www.cnbc.com/energy/",
-    "base": "",
+    "base": "https://www.cnbc.com",
     "region": "Americas"
   },
   {
