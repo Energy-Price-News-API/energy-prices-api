@@ -1,4 +1,4 @@
-const getDataFromHtml = require('../../src/utils/getDataFromHtml');
+import getDataFromHtml from '../../src/utils/getDataFromHtml.js';
 
 const page = (body) => `<!DOCTYPE html>
 <html>

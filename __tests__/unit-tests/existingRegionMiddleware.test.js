@@ -1,6 +1,7 @@
-const existingRegionMiddleware = require('../../src/middlewares/existingRegionMiddleware');
-const falsyValues = require("../../__mocks__/falsyValues");
-const path = require('path');
+import { jest } from '@jest/globals';
+import existingRegionMiddleware from '../../src/middlewares/existingRegionMiddleware.js';
+import falsyValues from "../../__mocks__/falsyValues.js";
+import path from 'path';
 
 describe('existingRegionMiddleware', () => {
     const mockRes = {};

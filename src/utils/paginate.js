@@ -37,4 +37,4 @@ const pagination = (req,res,model)=>{
       return results;
   }
 
-  module.exports = pagination
+export default pagination

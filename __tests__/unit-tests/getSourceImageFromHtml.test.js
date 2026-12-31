@@ -1,4 +1,4 @@
-const getSourceImageFromHtml = require('../../src/utils/getSourceImageFromHtml');
+import getSourceImageFromHtml from '../../src/utils/getSourceImageFromHtml.js';
 
 describe('Get Source Image From Html Method', () => {
   it('should throw when there is no html', () => {

@@ -24,7 +24,7 @@ capitalizeKeywords()
 function capitalizeKeywords() {
   let newKeywords = []
 
-  for(key of keywords) {
+  for (const key of keywords) {
     let newKey = key[0].toUpperCase() + key.slice(1);
     newKeywords.push(newKey);
   }
@@ -32,4 +32,4 @@ function capitalizeKeywords() {
   keywords = keywords.concat(newKeywords)
 }
 
-module.exports = keywords;
+export default keywords;

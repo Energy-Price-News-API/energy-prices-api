@@ -25,4 +25,4 @@ let articles = {
     }
     };
 
-module.exports = articles
+export default articles

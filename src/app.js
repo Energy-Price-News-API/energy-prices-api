@@ -1,5 +1,5 @@
 const PORT = 8000;
-const createServer = require('./server');
+import createServer from './server.js';
 
 const app = createServer();
 

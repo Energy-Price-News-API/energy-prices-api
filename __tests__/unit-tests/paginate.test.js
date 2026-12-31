@@ -1,5 +1,5 @@
-const paginate = require('../../src/utils/paginate');
-const mockarticles = require('../../__mocks__/mockarticles')
+import paginate from '../../src/utils/paginate.js';
+import mockarticles from '../../__mocks__/mockarticles.js';
 
 describe('paginate the articles given to it ', () => {
     let mockReq = {
@@ -54,7 +54,7 @@ describe('paginate the articles given to it ', () => {
     });
     it('should return an object with the given limit of results ', () => {
         const value = paginate(mockReq, mockRes, mockarticles);
-        ariclesLength = Object.keys(mockarticles).length;
+        const ariclesLength = Object.keys(mockarticles).length;
         if ( ariclesLength< mockReq.query.limit)
         {
         expect(Object.keys(value.results).length).toBe(ariclesLength);

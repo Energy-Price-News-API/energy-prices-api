@@ -1,5 +1,5 @@
-const { parseDocument } = require('htmlparser2');
-const getMetaContent = require('./getMetaContent');
+import { parseDocument } from 'htmlparser2';
+import getMetaContent from './getMetaContent.js';
 
 function getSourceImageFromHtml(html) {
   if (!html) throw new Error('There is nothing to load here');
@@ -10,4 +10,4 @@ function getSourceImageFromHtml(html) {
   );
 }
 
-module.exports = getSourceImageFromHtml;
+export default getSourceImageFromHtml;

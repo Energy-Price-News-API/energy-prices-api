@@ -1,7 +1,7 @@
-const axios = require('axios');
-const keywords = require('../../data/keywords');
-const twitterAccounts = require('../../data/accounts.json');
-const filterKeyword = require('../../utils/filterKeyword');
+import axios from 'axios';
+import keywords from '../../data/keywords.js';
+import twitterAccounts from '../../data/accounts.json' with { type: 'json' };
+import filterKeyword from '../../utils/filterKeyword.js';
 const tweets = [];
 
 keywords.forEach((keyword) => {
@@ -28,4 +28,4 @@ const controller = {
   },
 };
 
-module.exports = controller;
+export default controller;

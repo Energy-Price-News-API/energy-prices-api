@@ -1,9 +1,9 @@
-const path = require('path');
-const express = require('express');
-const main = require('./routes/main');
-const apiNews = require('./routes/api/news');
-// const apiTwitter = require('./routes/api/twitter');
-const rateLimit = require('express-rate-limit');
+import path from 'path';
+import express from 'express';
+import main from './routes/main.js';
+import apiNews from './routes/api/news.js';
+// import apiTwitter from './routes/api/twitter.js';
+import { rateLimit } from 'express-rate-limit';
 
 function createServer() {
   const app = express();
@@ -27,4 +27,4 @@ function createServer() {
   return app;
 }
 
-module.exports = createServer;
+export default createServer;

@@ -1,6 +1,7 @@
-const existingSourceMiddleware = require('../../src/middlewares/existingSourceMiddleware');
-const falsyValues = require('../../__mocks__/falsyValues')
-const path = require('path');
+import { jest } from '@jest/globals';
+import existingSourceMiddleware from '../../src/middlewares/existingSourceMiddleware.js';
+import falsyValues from '../../__mocks__/falsyValues.js';
+import path from 'path';
 
 describe('existingSourceMiddleware', () => {
     const mockRes = {};

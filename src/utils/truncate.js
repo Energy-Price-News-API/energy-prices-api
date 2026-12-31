@@ -28,4 +28,4 @@ const truncate = (req, res, articles) => {
     return truncatedArticleTitles;
 }
 
-module.exports = truncate
+export default truncate

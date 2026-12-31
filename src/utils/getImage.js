@@ -1,6 +1,6 @@
-const axios = require("axios");
-const { parseDocument } = require("htmlparser2");
-const getMetaContent = require("./getMetaContent");
+import axios from "axios";
+import { parseDocument } from "htmlparser2";
+import getMetaContent from "./getMetaContent.js";
 const defaultImage = 'https://energy-price-news.nosweat.cloud/img/energy-prices-api-socials.png'
 
 async function getImage(url) {
@@ -27,4 +27,4 @@ async function getImage(url) {
     return defaultImage;
 }
 
-module.exports = getImage;
+export default getImage;

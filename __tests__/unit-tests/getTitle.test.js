@@ -1,4 +1,4 @@
-const getTitle = require('../../src/utils/getTitle');
+import getTitle from '../../src/utils/getTitle.js';
 
 describe('Get Title Method', () => {
   let title = '';

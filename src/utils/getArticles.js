@@ -1,8 +1,8 @@
-const axios = require('axios');
-const sources = require('../data/sources.json');
-const getShortId = require('./getShortId');
-const getDataFromHtml = require('./getDataFromHtml');
-const getImage = require('./getImage');
+import axios from 'axios';
+import sources from '../data/sources.json' with { type: 'json' };
+import getShortId from './getShortId.js';
+import getDataFromHtml from './getDataFromHtml.js';
+import getImage from './getImage.js';
 
 async function getArticles() {
     let articles = {};
@@ -38,4 +38,4 @@ async function getArticles() {
     return articles;
 }
 
-module.exports = { getArticles };
+export { getArticles };

@@ -15,4 +15,4 @@ function getTitle(value) {
   return [...new Set(sentences)][0];
 }
 
-module.exports = getTitle;
+export default getTitle;

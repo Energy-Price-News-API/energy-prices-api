@@ -1,4 +1,4 @@
-const filterKeyword = require('../../src/utils/filterKeyword');
+import filterKeyword from '../../src/utils/filterKeyword.js';
 
 describe('Filter keyword function', () => {
   let keyword = '';

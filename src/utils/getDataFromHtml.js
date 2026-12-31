@@ -1,7 +1,7 @@
-const { parseDocument, DomUtils } = require('htmlparser2');
-const getMetaContent = require('./getMetaContent');
-const getTitle = require('./getTitle');
-const keywords = require('../data/keywords');
+import { parseDocument, DomUtils } from 'htmlparser2';
+import getMetaContent from './getMetaContent.js';
+import getTitle from './getTitle.js';
+import keywords from '../data/keywords.js';
 
 function getDataFromHtml(html) {
   if (!html) throw new Error('There is nothing to load here');
@@ -30,4 +30,4 @@ function getDataFromHtml(html) {
   );
 }
 
-module.exports = getDataFromHtml;
+export default getDataFromHtml;

@@ -1,8 +1,13 @@
-const mockAxios = require('axios');
-//const supertest = require('supertest');
-const createServer = require('../../../src/server');
-const sources = require('../../../src/data/sources.json')
-const regions = require('../../../src/data/regions.json');
+import { jest } from '@jest/globals';
+//import supertest from 'supertest';
+import regions from '../../../src/data/regions.json' with { type: 'json' };
+import sources from '../../../src/data/sources.json' with { type: 'json' };
+
+// The server fetches articles as soon as it is imported, so axios has to be mocked first
+jest.unstable_mockModule('axios', () => import('../../../__mocks__/mockAxios.js'));
+
+const { default: mockAxios } = await import('axios');
+const { default: createServer } = await import('../../../src/server.js');
 
 const app = createServer();
 //const request = supertest(app);

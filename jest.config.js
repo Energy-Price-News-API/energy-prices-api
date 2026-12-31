@@ -1,7 +1,6 @@
 // Sync object
 /** @type {import('@jest/types').Config.InitialOptions} */
-
-module.exports = {
+export default {
   testEnvironment: 'node',
   testMatch: ['**/**/*.test.js'],
   verbose: true,

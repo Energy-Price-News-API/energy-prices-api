@@ -1,4 +1,4 @@
-const { DomUtils } = require('htmlparser2');
+import { DomUtils } from 'htmlparser2';
 
 // content of the first <meta> whose property attribute satisfies the given check
 function getMetaContent(document, matchesProperty) {
@@ -11,4 +11,4 @@ function getMetaContent(document, matchesProperty) {
   return meta?.attribs.content;
 }
 
-module.exports = getMetaContent;
+export default getMetaContent;

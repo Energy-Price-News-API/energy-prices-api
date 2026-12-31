@@ -1,4 +1,4 @@
-const path = require('path');
+import path from 'path';
 
 const controller = {
   home: (req, res) => {
@@ -6,4 +6,4 @@ const controller = {
   },
 };
 
-module.exports = controller;
+export default controller;

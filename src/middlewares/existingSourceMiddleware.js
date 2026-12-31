@@ -1,5 +1,5 @@
-const sources = require('../data/sources.json');
-const path = require('path');
+import sources from '../data/sources.json' with { type: 'json' };
+import path from 'path';
 const existingSources = sources.map((source) => source.name);
 
 //Finds sourceId match within existingSources, if not, return 404 page not found.
@@ -14,4 +14,4 @@ function existingSourceMiddleware(req, res, next) {
   next();
 }
 
-module.exports = existingSourceMiddleware;
+export default existingSourceMiddleware;

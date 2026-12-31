@@ -1,5 +1,5 @@
-const truncate = require('../../src/utils/truncate');
-const articles = require('../../__mocks__/articles')
+import truncate from '../../src/utils/truncate.js';
+import articles from '../../__mocks__/articles.js';
 
 describe('Truncate String Method', () => {
       let mockReq = {

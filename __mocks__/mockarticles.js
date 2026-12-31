@@ -92,4 +92,4 @@ let mockarticles = {
             }
     };
 
-module.exports = mockarticles
+export default mockarticles

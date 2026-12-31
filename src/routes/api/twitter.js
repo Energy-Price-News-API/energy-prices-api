@@ -1,7 +1,7 @@
-const express = require('express');
-const controller = require('../../controller/api/twitterAPIController');
+import express from 'express';
+import controller from '../../controller/api/twitterAPIController.js';
 const router = express.Router();
 
 // router.get('/', controller.getTwitterAccounts);
 
-module.exports = router;
+export default router;

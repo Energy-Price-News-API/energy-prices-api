@@ -1,5 +1,5 @@
-const regions = require('../data/regions.json');
-const path = require('path');
+import regions from '../data/regions.json' with { type: 'json' };
+import path from 'path';
 
 //Finds sourceId match within existingSources, if not, return 404 page not found.
 function existingRegionMiddleware(req, res, next) {
@@ -14,4 +14,4 @@ function existingRegionMiddleware(req, res, next) {
   next();
 }
 
-module.exports = existingRegionMiddleware;
+export default existingRegionMiddleware;

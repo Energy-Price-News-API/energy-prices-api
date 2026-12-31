@@ -1,4 +1,5 @@
-const getShortId = require('../../src/utils/getShortId');
+import getShortId from '../../src/utils/getShortId.js';
+import sources from '../../src/data/sources.json' with { type: 'json' };
 
 describe('Get Short Id Method', () => {
   const url = 'https://www.theguardian.com/environment/energy';
@@ -20,7 +21,6 @@ describe('Get Short Id Method', () => {
   });
 
   it('should return unique ids for every source', () => {
-    const sources = require('../../src/data/sources.json');
     const ids = sources.map((source) => getShortId(source.site));
 
     expect(new Set(ids).size).toBe(sources.length);

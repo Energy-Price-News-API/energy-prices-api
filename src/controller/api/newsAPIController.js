@@ -1,12 +1,12 @@
-const axios = require('axios');
-const sources = require('../../data/sources.json');
-const regions = require('../../data/regions.json');
-const getShortId = require('../../utils/getShortId');
-const getDataFromHtml = require('../../utils/getDataFromHtml');
-const getSourceImageFromHtml = require('../../utils/getSourceImageFromHtml');
-const pagination = require('../../utils/paginate');
-const truncation = require('../../utils/truncate');
-const { getArticles } = require('../../utils/getArticles');
+import axios from 'axios';
+import sources from '../../data/sources.json' with { type: 'json' };
+import regions from '../../data/regions.json' with { type: 'json' };
+import getShortId from '../../utils/getShortId.js';
+import getDataFromHtml from '../../utils/getDataFromHtml.js';
+import getSourceImageFromHtml from '../../utils/getSourceImageFromHtml.js';
+import pagination from '../../utils/paginate.js';
+import truncation from '../../utils/truncate.js';
+import { getArticles } from '../../utils/getArticles.js';
 const defaultImage =
   'https://raw.githubusercontent.com/MizouziE/energy-prices-api/master/public/img/energy-prices-api-socials.png';
 
@@ -174,4 +174,4 @@ const controller = {
   }
 };
 
-module.exports = controller;
+export default controller;
