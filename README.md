@@ -49,6 +49,11 @@ npm run dev
 
 - You may view the various endpoints by opening `localhost:8000` in your browser and appending the desired route
   - e.g. `localhost:8000/api/news`
+- You can run the tests with:
+
+```ssh
+npm test
+```
 
 ## Contribution
 

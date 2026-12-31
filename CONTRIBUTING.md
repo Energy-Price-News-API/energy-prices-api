@@ -102,16 +102,20 @@ git fetch upstream
 ```
 
 ```bash
-git merge upstream/main
+git merge upstream/master
 ```
 
 ### [Github Docs](https://docs.github.com/en/github/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-on-github) for Syncing
 
-**7.** Make your changes to the source code.
+**7.** Make your changes to the source code, then check the tests still pass:
+
+```bash
+npm test
+```
 
 **8.** Stage your changes:
 
-⚠️ **Make sure** not to commit `package.json` or `package-lock.json` file
+⚠️ **Only** commit `package.json` and `package-lock.json` if you meant to add, remove or update a package
 
 ⚠️ **Make sure** not to run the commands `git add .` or `git add *`
 
