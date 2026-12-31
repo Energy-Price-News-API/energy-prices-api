@@ -20,13 +20,13 @@
   {
     "name": "Metro UK",
     "site": "https://metro.co.uk/news/uk/",
-    "base": "",
+    "base": "https://metro.co.uk",
     "region": "Europe"
   },
   {
     "name": "NewsBytes",
     "site": "https://www.newsbytesapp.com/",
-    "base": "",
+    "base": "https://www.newsbytesapp.com",
     "region": "Asia"
   },
   {
@@ -62,19 +62,19 @@
   {
     "name": "ABC News",
     "site": "https://abcnews.go.com/wn",
-    "base": "",
+    "base": "https://abcnews.com",
     "region": "Americas"
   },
   {
     "name": "The New York Times",
     "site": "https://www.nytimes.com/section/business",
-    "base": "",
+    "base": "https://www.nytimes.com",
     "region": "Americas"
   },
   {
     "name": "ABP News",
     "site": "https://news.abplive.com/topic/energy-sector",
-    "base": "",
+    "base": "https://news.abplive.com",
     "region": "Asia"
   },
   {
@@ -92,7 +92,7 @@
   {
     "name": "The Globe And Mail",
     "site": "https://www.theglobeandmail.com/business/industry-news/energy-and-resources/",
-    "base": "https://www.theglobeandmail.com/",
+    "base": "https://www.theglobeandmail.com",
     "region": "Americas"
   },
   {
@@ -122,25 +122,25 @@
   {
     "name": "Aaj Tak",
     "site": "https://www.aajtak.in/",
-    "base": "https://www.aajtak.in/",
+    "base": "https://www.aajtak.in",
     "region": "Asia"
   },
   {
     "name": "IEX",
     "site": "https://www.iexindia.com/csr_policy.aspx?id=T659smRTNHw%3d&mid=IT8b%2bZM5cBA%3d",
-    "base": "https://www.iexindia.com/",
+    "base": "https://www.iexindia.com",
     "region": "Asia"
   },
 {
     "name": "Forbes",
     "site": "https://www.forbes.com/energy",
-    "base": "https://www.forbes.com/",
+    "base": "https://www.forbes.com",
     "region": "Global"
   },
 {
     "name": "Energy Voice",
     "site": "https://www.energyvoice.com/",
-    "base": "https://www.energyvoice.com/",
+    "base": "https://www.energyvoice.com",
     "region": "Global"
   }
 ]
