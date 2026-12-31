@@ -1,3 +1,5 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
 import paginate from '../../src/utils/paginate.js';
 import mockarticles from '../../__mocks__/mockarticles.js';
 
@@ -24,7 +26,7 @@ describe('paginate the articles given to it ', () => {
         const value = paginate({...mockReq,query:{
             page:''
         }}, mockRes, mockarticles);
-        expect(Object.keys(value.results).length).toBe(0);
+        assert.equal(Object.keys(value.results).length, 0);
             
     });
 
@@ -32,7 +34,7 @@ describe('paginate the articles given to it ', () => {
         const value = paginate({...mockReq,query:{
             page:0,
         }}, mockRes, mockarticles);
-        expect(Object.keys(value.results).length).toBe(0);
+        assert.equal(Object.keys(value.results).length, 0);
         
         
     });
@@ -41,13 +43,13 @@ describe('paginate the articles given to it ', () => {
             page: '2',
             limit:'5'
         }}, mockRes, mockarticles);
-        expect(value.next).toBeDefined();
-        expect(value.previous).toBeDefined();
-        expect(value.total).toBeDefined();
-        expect(value.pages).toBeDefined();
-        expect(value.limit).toBeDefined();
-        expect(value.currentPage).toBeDefined();
-        expect(value.results).toBeDefined();
+        assert.notEqual(value.next, undefined);
+        assert.notEqual(value.previous, undefined);
+        assert.notEqual(value.total, undefined);
+        assert.notEqual(value.pages, undefined);
+        assert.notEqual(value.limit, undefined);
+        assert.notEqual(value.currentPage, undefined);
+        assert.notEqual(value.results, undefined);
         
 
 
@@ -57,33 +59,33 @@ describe('paginate the articles given to it ', () => {
         const ariclesLength = Object.keys(mockarticles).length;
         if ( ariclesLength< mockReq.query.limit)
         {
-        expect(Object.keys(value.results).length).toBe(ariclesLength);
+        assert.equal(Object.keys(value.results).length, ariclesLength);
         }
-        else  expect(Object.keys(value.results).length).toBe(parseInt(mockReq.query.limit));
+        else  assert.equal(Object.keys(value.results).length, parseInt(mockReq.query.limit));
         
     });
     it('first page should have no next and no previous if total is less than or equal to limit ', () => {
         const value = paginate(mockReq, mockRes,Object.fromEntries(Object.entries(mockarticles).slice(0, mockReq.query.limit)));
-        expect(value.next).toBeUndefined();
-        expect(value.previous).toBeUndefined();
+        assert.equal(value.next, undefined);
+        assert.equal(value.previous, undefined);
         
     });
     it('first page should have next and no previous if total is greater than  limit ', () => {
         const value = paginate(mockReq, mockRes, mockarticles);
-        expect(value.next).toBeDefined();
-        expect(value.previous).toBeUndefined();
+        assert.notEqual(value.next, undefined);
+        assert.equal(value.previous, undefined);
         
     });
     it('last page should have no next  ', () => {
         const value = paginate({...mockReq,query:{limit:5,page:Math.ceil(Object.keys(mockarticles).length/5)}}, mockRes, mockarticles);
-        expect(value.previous).toBeDefined();
-        expect(value.next).toBeUndefined();
+        assert.notEqual(value.previous, undefined);
+        assert.equal(value.next, undefined);
         
     });
     it('for negative limit and page absolute values should be taken  ', () => {
         const value = paginate({...mockReq,query:{page:-2,limit:-5}}, mockRes, mockarticles);
-        expect(value.currentPage).toBe(2);
-        expect(value.limit).toBe(5);
+        assert.equal(value.currentPage, 2);
+        assert.equal(value.limit, 5);
         
     });
     

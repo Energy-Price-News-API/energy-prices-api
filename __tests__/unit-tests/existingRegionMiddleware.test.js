@@ -1,31 +1,39 @@
-import { jest } from '@jest/globals';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { describe, it, mock } from 'node:test';
 import existingRegionMiddleware from '../../src/middlewares/existingRegionMiddleware.js';
-import falsyValues from "../../__mocks__/falsyValues.js";
-import path from 'path';
+import falsyValues from '../../__mocks__/falsyValues.js';
+
+const validIds = [
+  'asia',
+  'americas',
+  'europe',
+];
+
+function callMiddleware(regionId) {
+  const res = { status: mock.fn(() => res), sendFile: mock.fn() };
+  const next = mock.fn();
+  existingRegionMiddleware({ params: { regionId } }, res, next);
+
+  return { res, next };
+}
 
 describe('existingRegionMiddleware', () => {
-    const mockRes = {};
-    const mockNext = jest.fn();
-
-    mockRes.status = jest.fn().mockReturnValue(mockRes);
-    mockRes.sendFile =  jest.fn()
-
-    it.each([
-        [
-            'asia',
-            'americas',
-            'europe'
-        ]
-    ])('should pass control to the next middleware when a valid region Id has been sent in the request', (value) => {
-        const mockReq = {params: {regionId: value}}
-        existingRegionMiddleware(mockReq, mockRes, mockNext);
-        expect(mockNext).toHaveBeenCalled()
+  for (const id of validIds) {
+    it(`should pass control to the next middleware for "${id}"`, () => {
+      const { next } = callMiddleware(id);
+      assert.equal(next.mock.callCount(), 1);
     });
+  }
 
-    it.each([falsyValues])
-    ('should send the "not-found.html" file to the client when an invalid region Id has been sent in the request', (value) => {
-        const mockReq = {params: {regionId: value}}
-        existingRegionMiddleware(mockReq, mockRes, mockNext);
-        expect(mockRes.sendFile).toHaveBeenCalledWith(path.resolve('./src/views/not-found.html'))
+  for (const id of falsyValues) {
+    it(`should send the "not-found.html" file for ${JSON.stringify(id)}`, () => {
+      const { res, next } = callMiddleware(id);
+      assert.equal(next.mock.callCount(), 0);
+      assert.deepEqual(res.status.mock.calls[0].arguments, [404]);
+      assert.deepEqual(res.sendFile.mock.calls[0].arguments, [
+        path.resolve('./src/views/not-found.html'),
+      ]);
     });
+  }
 });

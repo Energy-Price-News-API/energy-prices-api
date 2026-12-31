@@ -1,10 +1,5 @@
-import { jest } from '@jest/globals';
-
-export default {
-  get: jest.fn(() =>
-    Promise.resolve({
-      data: `
-        <!DOCTYPE html>
+// html of a news site's page, as axios would return it
+export default `<!DOCTYPE html>
         <html lang="en">
         <head>
           <meta charset="UTF-8">
@@ -33,7 +28,4 @@ export default {
             </main>
         </body>
         </html>
-    `,
-    })
-  ),
-};
+`;

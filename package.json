@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node src/app",
     "dev": "nodemon src/app.js",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+    "test": "node --test --test-force-exit"
   },
   "author": "Sam Anglin <s.anglin@live.co.uk> (https://github.com/MizouziE)",
   "contributors": [
@@ -65,13 +65,8 @@
     "node": ">=24"
   },
   "devDependencies": {
-    "jest": "^30.5.2",
-    "nodemon": "^3.1.14",
+    "nodemon": "^3.1.15",
     "prettier": "3.10.3"
-  },
-  "overrides": {
-    "glob": "^15.0.20",
-    "minimatch": "^11.0.31"
   },
   "type": "module"
 }

@@ -1,3 +1,5 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
 import truncate from '../../src/utils/truncate.js';
 import articles from '../../__mocks__/articles.js';
 
@@ -18,62 +20,42 @@ describe('Truncate String Method', () => {
 
     it('should not truncate a string less than 10 characters in length', () => {
         const value = truncate(mockReq, mockRes, articles);
-        expect(value.tinyTitle.title).toBe(articles.tinyTitle.title);
-        expect(value.tinyTitle.title.length).toBe(articles.tinyTitle.title.length);
+        assert.equal(value.tinyTitle.title, articles.tinyTitle.title);
+        assert.equal(value.tinyTitle.title.length, articles.tinyTitle.title.length);
     });
 
     it('should truncate to a minimum of 10 characters', () => {
         const value = truncate(mockReq, mockRes, articles);
-        expect(value.shortTitle.title).toBe('energy sec...');
-        expect(value.mediumTitle.title).toHaveLength(13);
-        expect(value.longTitle.title).toHaveLength(13);
-        expect(value.tinyTitle.title).toHaveLength(8);
+        assert.equal(value.shortTitle.title, 'energy sec...');
+        assert.equal(value.mediumTitle.title.length, 13);
+        assert.equal(value.longTitle.title.length, 13);
+        assert.equal(value.tinyTitle.title.length, 8);
     });
 
     it('should end truncated titles with an ellipsis', () => {
         const value = truncate(mockReq, mockRes, articles);
-        expect(value.shortTitle.title.slice(-3)).toBe('...');
-        expect(value.mediumTitle.title.slice(-3)).toBe('...');
-        expect(value.longTitle.title.slice(-3)).toBe('...');
-        expect(value.tinyTitle.title.slice(-3)).toBe('ill');
+        assert.equal(value.shortTitle.title.slice(-3), '...');
+        assert.equal(value.mediumTitle.title.slice(-3), '...');
+        assert.equal(value.longTitle.title.slice(-3), '...');
+        assert.equal(value.tinyTitle.title.slice(-3), 'ill');
     });
 
     it('should truncate according to query param set', () => {
         const value = truncate(mockReqLong, mockRes, articles);
-        expect(value.shortTitle.title).toBe(articles.shortTitle.title);
-        expect(value.mediumTitle.title).toBe('India is moving quite quickly ...');
-        expect(value.longTitle.title).toBe('PM Modi pointed out that India...');
-        expect(value.tinyTitle.title).toBe(articles.tinyTitle.title);
+        assert.equal(value.shortTitle.title, articles.shortTitle.title);
+        assert.equal(value.mediumTitle.title, 'India is moving quite quickly ...');
+        assert.equal(value.longTitle.title, 'PM Modi pointed out that India...');
+        assert.equal(value.tinyTitle.title, articles.tinyTitle.title);
     });
 
-    it('should return the same number of articles as it is sent', () => {
+    it('should return the same articles as it is sent', () => {
         const value = truncate(mockReqLong, mockRes, articles);
-        expect(value).toMatchObject(expect.objectContaining({
-            'longTitle': expect.objectContaining({
-                'title': expect.any(String),
-                'url': expect.any(String),
-                'source': expect.any(String),
-                'image': expect.any(String),
-            }),
-            'mediumTitle': expect.objectContaining({
-                'title': expect.any(String),
-                'url': expect.any(String),
-                'source': expect.any(String),
-                'image': expect.any(String)
-            }),
-            'shortTitle': expect.objectContaining({
-                'title': expect.any(String),
-                'url': expect.any(String),
-                'source': expect.any(String),
-                'image': expect.any(String)
-            }),
-            'tinyTitle': expect.objectContaining({
-                'title': expect.any(String),
-                'url': expect.any(String),
-                'source': expect.any(String),
-                'image': expect.any(String)
-            })
-          }
-        ))}
-    )
-})
+        assert.deepEqual(Object.keys(value), Object.keys(articles));
+
+        for (const article of Object.values(value)) {
+            for (const key of ['title', 'url', 'source', 'image']) {
+                assert.equal(typeof article[key], 'string');
+            }
+        }
+    });
+});

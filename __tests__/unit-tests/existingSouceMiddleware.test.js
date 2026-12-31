@@ -1,45 +1,55 @@
-import { jest } from '@jest/globals';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { describe, it, mock } from 'node:test';
 import existingSourceMiddleware from '../../src/middlewares/existingSourceMiddleware.js';
-import falsyValues from '../../__mocks__/falsyValues.js';
-import path from 'path';
+
+const validIds = [
+  'theGuardian',
+  'theTimes',
+  'theTelegraph',
+  'metroUK',
+  'newsBytes',
+  'bbcNews',
+  'skyNews',
+  'reuters',
+  'cnn',
+  'cnbc',
+  'abcNews',
+  'theNewYorkTimes',
+  'abpNews',
+  'zeeNews',
+  'theEconomicTimes',
+  'theGlobeAndMail',
+  'euroNews',
+];
+
+// Express route params are always strings
+const invalidIds = ['', 'notASource', 'the guardian'];
+
+function callMiddleware(sourceId) {
+  const res = { status: mock.fn(() => res), sendFile: mock.fn() };
+  const next = mock.fn();
+  existingSourceMiddleware({ params: { sourceId } }, res, next);
+
+  return { res, next };
+}
 
 describe('existingSourceMiddleware', () => {
-    const mockRes = {};
-    const mockNext = jest.fn();
-
-    mockRes.status = jest.fn().mockReturnValue(mockRes);
-    mockRes.sendFile =  jest.fn()
-
-    it.each([
-        [
-            "theGuardian",
-            "theTimes",
-            "theTelegraph",
-            "metroUK",
-            "newsBytes",
-            "bbcNews",
-            "skyNews",
-            "reuters",
-            "cnn",
-            "cnbc",
-            "abcNews",
-            "theNewYorkTimes",
-            "abpNews",
-            "zeeNews",
-            "theEconomicTimes",
-            "theGlobeAndMail",
-            "euroNews"
-        ]
-    ])('should pass control to the next middleware when a valid source Id has been sent in the request', (value) => {
-        const mockReq = {params: {sourceId: value}}
-        existingSourceMiddleware(mockReq, mockRes, mockNext);
-        expect(mockNext).toHaveBeenCalled()
+  for (const id of validIds) {
+    it(`should pass control to the next middleware for "${id}"`, () => {
+      const { next } = callMiddleware(id);
+      assert.equal(next.mock.callCount(), 1);
     });
+  }
 
-    it.each([falsyValues])
-    ('should send the "not-found.html" file to the client when an invalid region Id has been sent in the request', (value) => {
-        const mockReq = {params: {sourceId: value}}
-        existingSourceMiddleware(mockReq, mockRes, mockNext);
-        expect(mockRes.sendFile).toHaveBeenCalledWith(path.resolve('./src/views/not-found.html'))
+  for (const id of invalidIds) {
+    it(`should send the "not-found.html" file for ${JSON.stringify(id)}`, () => {
+      const { res, next } = callMiddleware(id);
+      assert.equal(next.mock.callCount(), 0);
+      assert.deepEqual(res.status.mock.calls[0].arguments, [404]);
+      assert.deepEqual(res.sendFile.mock.calls[0].arguments, [
+        path.resolve('./src/views/not-found.html'),
+      ]);
     });
+  }
 });

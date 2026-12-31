@@ -1,91 +1,91 @@
-import { jest } from '@jest/globals';
-//import supertest from 'supertest';
+import assert from 'node:assert/strict';
+import { after, before, beforeEach, describe, it, mock } from 'node:test';
+import axios from 'axios';
+import sourcePage from '../../../__mocks__/sourcePage.js';
 import regions from '../../../src/data/regions.json' with { type: 'json' };
 import sources from '../../../src/data/sources.json' with { type: 'json' };
 
-// The server fetches articles as soon as it is imported, so axios has to be mocked first
-jest.unstable_mockModule('axios', () => import('../../../__mocks__/mockAxios.js'));
+const get = mock.method(axios, 'get', async () => ({ data: sourcePage }));
 
-const { default: mockAxios } = await import('axios');
+// The server fetches articles as soon as it is imported, so axios has to be mocked first
 const { default: createServer } = await import('../../../src/server.js');
 
-const app = createServer();
-//const request = supertest(app);
+describe('News Api Routes', () => {
+  let server;
+  let baseUrl;
 
-describe.skip('News All Articles (Main) Route', () => {
-  
-describe.skip('News Api Route', () => {
-  beforeEach(() => mockAxios.get('_'));
+  const request = (path) => fetch(baseUrl + path);
+
+  before(async () => {
+    server = createServer().listen(0, '127.0.0.1');
+    await new Promise((resolve) => server.once('listening', resolve));
+    baseUrl = `http://127.0.0.1:${server.address().port}`;
+  });
+
+  beforeEach(() => get.mock.resetCalls());
+
+  after(() => server.close());
 
   it('should return all the articles', async () => {
-    const response = await request.get('/api/news');
-    expect(mockAxios.get).toHaveBeenCalledTimes(1);
-    expect(response.status).toBe(200);
-    expect(response.body).toBeTruthy();
-  });
-});
+    const response = await request('/api/news');
+    const [article] = Object.values(await response.json());
 
-describe.skip('News Sources Api Route', () => {
-  beforeEach(() => mockAxios.get('_'));
+    assert.equal(response.status, 200);
+    assert.match(article.title, /^Pension fund opposes AGL Energy split/);
+    assert.equal(
+      article.image,
+      'https://www.telegraph.co.uk/bills-and-utilities/renewable-energy/'
+    );
+  });
 
   it('should return a list of all available sources', async () => {
-    const response = await request.get('/api/news/sources');
-    expect(mockAxios.get).toHaveBeenCalledTimes(sources.length + 1); // call until it has no more to call
-    expect(response.status).toBe(200);
-    expect(response.body).toBeTruthy();
-  })
-})
+    const response = await request('/api/news/sources');
+    const body = await response.json();
 
-describe.skip('/api/news/sources', () => {
-  beforeEach(() => mockAxios.get('_')  );
-
-  it('should return data by regions', async () => {
-    
-    const response = await request.get('/api/news/regions');
-    const SUPPORTED_REGIONS = JSON.parse(JSON.stringify(regions)).map(region => region.name);
-    const responseRegions = Object.entries(response.body).map(([_, value]) => value.name);
-
-    expect(mockAxios.get).toHaveBeenCalledTimes(1);
-    expect(response.status).toBe(200);
-    expect(response.body).toBeTruthy();
-    expect(SUPPORTED_REGIONS).toEqual(responseRegions);
+    assert.equal(response.status, 200);
+    assert.equal(Object.keys(body).length, sources.length);
+    assert.equal(get.mock.callCount(), sources.length);
   });
 
-  it('should return data by region id', async () => {
-    const REGION = 'asia';
-    const response = await request.get(`/api/news/regions/${REGION}`);
-    const responseByRegions = Object.entries(response.body).map(([_, value]) => value.Region);
+  it('should only return articles from the requested source', async () => {
+    const response = await request('/api/news/sources/thetimes');
+    const articles = Object.values(await response.json());
 
-    expect(mockAxios.get).toHaveBeenCalledTimes(responseByRegions.length + 1);
-    expect(response.status).toBe(200);
-    expect(response.body).toBeTruthy();
-    responseByRegions.forEach(region => expect(region.toLowerCase()).toBe(REGION));
+    assert.equal(response.status, 200);
+    assert.ok(articles.length > 0);
+    assert.ok(articles.every(({ source }) => source === 'The Times'));
+    assert.equal(get.mock.callCount(), 1);
   });
 
-  it('should return 404 for unsupported region id', async () => {
-    const REGION = 'unsupportedRegion';
-    const response = await request.get(`/api/news/regions/${REGION}`);
+  it('should return 404 for an unsupported source id', async () => {
+    const response = await request('/api/news/sources/unsupportedSource');
 
-    expect(mockAxios.get).toHaveBeenCalledTimes(1);
-    expect(response.status).toBe(404);
-    expect(response.body).toBeTruthy();
-    expect(response.data).toBe(undefined);
+    assert.equal(response.status, 404);
   });
-})
+
+  it('should return all the regions', async () => {
+    const response = await request('/api/news/regions');
+    const body = await response.json();
+
+    assert.equal(response.status, 200);
+    assert.deepEqual(
+      Object.values(body).map(({ name }) => name),
+      regions.map(({ name }) => name)
+    );
+  });
+
+  it('should only return sources from the requested region', async () => {
+    const response = await request('/api/news/regions/asia');
+    const body = Object.values(await response.json());
+
+    assert.equal(response.status, 200);
+    assert.ok(body.length > 0);
+    assert.ok(body.every(({ Region }) => Region === 'Asia'));
+  });
+
+  it('should return 404 for an unsupported region id', async () => {
+    const response = await request('/api/news/regions/unsupportedRegion');
+
+    assert.equal(response.status, 404);
+  });
 });
-
-describe.skip('/api/news/sources/:sourceId', () => {
-  beforeEach(() => mockAxios.get('_')  );
-
-  it('should return a list of sources having same sourceId(i.e name)', async () => {
-    
-    const response = await request.get('/api/news/sources/thetimes');
-    const responseSource = Object.keys(response.body).map((key) => response.body[key].source).some(value => value === "The Times");
-
-    expect(mockAxios.get).toHaveBeenCalledTimes(2);
-    expect(response.status).toBe(200);
-    expect(response.body).toBeTruthy();
-    expect(responseSource).toBeTruthy();
-  });
-})
-
