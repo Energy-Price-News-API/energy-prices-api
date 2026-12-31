@@ -8,7 +8,7 @@
     "dev": "nodemon src/app.js",
     "test": "node --test --test-force-exit"
   },
-  "author": "Sam Anglin <s.anglin@live.co.uk> (https://github.com/MizouziE)",
+  "author": "Sam Anglin <sam@mizouzie.dev> (https://github.com/MizouziE)",
   "contributors": [
     "Madalin Ignisca (https://madalinignisca.github.io/)",
     "Soshun Esaki (https://github.com/OakenSushi)",
