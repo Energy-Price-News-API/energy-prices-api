@@ -1,9 +1,9 @@
 const proxy = 'https://12ft.io/';
 
-// Sites behind the proxy mix relative and absolute links, and only relative ones need the site's address
+// Sites mix relative and absolute links, and only relative ones need the site's address
 function getArticleUrl(base, url) {
-  if (base.startsWith(proxy) && /^https?:\/\//.test(url)) {
-    return proxy + url;
+  if (/^https?:\/\//.test(url)) {
+    return base.startsWith(proxy) ? proxy + url : url;
   }
 
   return base + url;

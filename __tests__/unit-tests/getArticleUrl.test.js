@@ -10,6 +10,13 @@ describe('Get Article Url Method', () => {
     assert.equal(getArticleUrl(proxied, '/a'), 'https://12ft.io/https://site.test/a');
   });
 
+  it('should leave an absolute link as it is', () => {
+    assert.equal(
+      getArticleUrl('https://site.test/', 'https://site.test/a'),
+      'https://site.test/a'
+    );
+  });
+
   it('should not repeat the site for an absolute link behind the proxy', () => {
     assert.equal(
       getArticleUrl(proxied, 'https://site.test/a'),
