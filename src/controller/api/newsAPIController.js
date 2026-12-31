@@ -2,8 +2,8 @@ const axios = require('axios');
 const sources = require('../../data/sources.json');
 const regions = require('../../data/regions.json');
 const getShortId = require('../../utils/getShortId');
-const getDataFromCheerio = require('../../utils/getDataFromCheerio');
-const getSourceImageFromCheerio = require('../../utils/getSourceImageFromCheerio');
+const getDataFromHtml = require('../../utils/getDataFromHtml');
+const getSourceImageFromHtml = require('../../utils/getSourceImageFromHtml');
 const pagination = require('../../utils/paginate');
 const truncation = require('../../utils/truncate');
 const { getArticles } = require('../../utils/getArticles');
@@ -25,7 +25,7 @@ setInterval(() => {
 
 const sourceObject = async(source,baseUrl)=>{
   const response = await axios.get(source.site);
-  const sourceImageLink =   getSourceImageFromCheerio( response.data); // image link for each source
+  const sourceImageLink =   getSourceImageFromHtml( response.data); // image link for each source
   const sourceUrl = baseUrl+`/${source.name.toLowerCase().replace(/ /g, '')}`; //url for each source endpoint
   return      {SourceName: source.name,
               SourceEndPoint:sourceUrl,
@@ -66,7 +66,7 @@ const controller = {
 
     try {
       const response = await axios.get(sourceSite);
-      const returnedArticlesSingle = getDataFromCheerio(response.data);
+      const returnedArticlesSingle = getDataFromHtml(response.data);
 
       returnedArticlesSingle.forEach(async (returnedSingle) => {
         singleSourceArticles[

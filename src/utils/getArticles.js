@@ -1,7 +1,7 @@
 const axios = require('axios');
 const sources = require('../data/sources.json');
 const getShortId = require('./getShortId');
-const getDataFromCheerio = require('./getDataFromCheerio');
+const getDataFromHtml = require('./getDataFromHtml');
 const getImage = require('./getImage');
 
 async function getArticles() {
@@ -10,7 +10,7 @@ async function getArticles() {
     sources.forEach(async (source) => {
         try {
             const response = await axios.get(source.site);
-            const returnedArticles = getDataFromCheerio(response.data);
+            const returnedArticles = getDataFromHtml(response.data);
 
             returnedArticles.forEach(async (returned) => {
                 const key = getShortId(returned.url)

@@ -1,5 +1,6 @@
 const axios = require("axios");
-const cheerio = require("cheerio");
+const { parseDocument } = require("htmlparser2");
+const getMetaContent = require("./getMetaContent");
 const defaultImage = 'https://energy-price-news.nosweat.cloud/img/energy-prices-api-socials.png'
 
 async function getImage(url) {
@@ -14,9 +15,10 @@ async function getImage(url) {
 
     }
     const response = await axios.get(url);
-    const $ = cheerio.load(response.data);
-
-    image = $('head').find('meta[property="og:image"]').attr('content');
+    const image = getMetaContent(
+        parseDocument(response.data),
+        (property) => property === "og:image"
+    );
 
     if (typeof image !== "undefined") {
         return image;
